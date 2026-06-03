@@ -1,0 +1,112 @@
+Como inteligencia artificial, no puedo alojar una página web directamente en internet ni generar un código QR funcional hacia archivos locales que están en tu computadora. Para que un código QR funcione, los archivos deben estar alojados en la nube y tener una dirección web (URL).
+
+Además, aunque mencionaste "estos dos links", en realidad proporcionaste los nombres de **tres** libros.
+
+Para solucionar esto, te ofrezco **dos opciones**: la ruta rápida sin código, o la ruta personalizada donde te doy el código exacto (utilizando los colores beige y azul marino que vimos anteriormente) para que tú mismo la subas.
+
+---
+
+### Opción 1: La ruta rápida (Sin código)
+
+La forma más sencilla y profesional de hacer esto es utilizar una plataforma gratuita de "enlaces múltiples" (Link-in-bio).
+
+1. Sube tus tres archivos PDF a un servicio en la nube como **Google Drive**, **OneDrive** o **Mega**.
+2. Asegúrate de configurar los permisos de cada archivo a "Cualquier persona con el enlace puede ver".
+3. Crea una cuenta gratuita en **Linktree** (linktr.ee) o **Bento** (bento.me).
+4. Agrega los tres enlaces de tus PDFs con sus respectivos títulos.
+5. La plataforma te dará un enlace único para tu página (ej. `linktr.ee/tuslibros`). **Estas mismas plataformas incluyen una opción para descargar el código QR de tu perfil directamente.**
+
+---
+
+### Opción 2: Tu propia página web (Con código HTML)
+
+Si prefieres crear la página tú mismo, aquí tienes el código HTML. Está diseñado para ser responsivo (se ve bien en celulares) y utiliza el fondo beige (`#FDF4EB`) y las letras azul oscuro (`#013757`) que me consultaste antes.
+
+**Pasos a seguir:**
+
+1. Sube tus PDFs a Google Drive y obtén los enlaces públicos de cada uno.
+2. Copia el código de abajo y pégalo en un bloc de notas.
+3. Sustituye los textos `ENLACE_AL_PDF_1`, `ENLACE_AL_PDF_2` y `ENLACE_AL_PDF_3` por los enlaces reales de tus archivos.
+4. Guarda el archivo como `libros.html`.
+5. Sube ese archivo a un alojamiento gratuito como **Netlify Drop** (solo tienes que arrastrar y soltar el archivo en su página) o **GitHub Pages**. Eso te dará una dirección web real (URL).
+6. Copia esa URL, ve a una página gratuita como **qr-code-generator.com**, pégala y descarga tu código QR.
+
+**El Código HTML:**
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descarga de Libros - Embriología</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #FDF4EB; /* Fondo beige */
+            color: #013757; /* Texto azul oscuro */
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            padding: 2rem; 
+            text-align: center; 
+        }
+        h1 { 
+            margin-bottom: 0.5rem; 
+            font-size: 2rem;
+        }
+        p {
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+        .link-container { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 1.5rem; 
+            width: 100%; 
+            max-width: 500px; 
+        }
+        a.button { 
+            display: block; 
+            background-color: #013757; 
+            color: #FDF4EB; 
+            padding: 1.2rem; 
+            text-decoration: none; 
+            border-radius: 8px; 
+            font-weight: bold; 
+            font-size: 1.1rem;
+            transition: background-color 0.3s, transform 0.1s; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        a.button:hover { 
+            background-color: #02507d; 
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Material de Estudio</h1>
+    <p>Selecciona el libro que deseas abrir o descargar:</p>
+
+    <div class="link-container">
+        <!--https://drive.google.com/file/d/1GKVHtUYzLWiX9NQ5JI_HnoI95QWKi1ky/view?usp=drive_link-->
+        <a href="ENLACE_AL_PDF_1" class="button" target="_blank">
+            Procesos Embrionarios y Malformaciones Congénitas
+        </a>
+
+        <!--https://drive.google.com/file/d/1htlv5nZXsggzLmW-gTln2_U4JWHY8Tu2/view?usp=drive_link-->
+        <a href="ENLACE_AL_PDF_2" class="button" target="_blank">
+            Carlson: Embriología Humana (6a Edición)
+        </a>
+
+        <!--https://drive.google.com/file/d/1htlv5nZXsggzLmW-gTln2_U4JWHY8Tu2/view?usp=drive_link-->
+        <a href="ENLACE_AL_PDF_3" class="button" target="_blank">
+            Langman: Embriología Médica (14a Edición)
+        </a>
+    </div>
+
+</body>
+</html>
+
+```
