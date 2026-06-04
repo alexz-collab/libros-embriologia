@@ -1,77 +1,151 @@
-```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Descarga de Libros - Embriología</title>
+    <title>Biblioteca de Embriología</title>
     <style>
-        body { 
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-            background-color: #FDF4EB; /* Fondo beige */
-            color: #013757; /* Texto azul oscuro */
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
-            padding: 2rem; 
-            text-align: center; 
+        /* Estilos generales */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #FDF4EB; /* Tu fondo beige */
+            color: #013757; /* Tu azul oscuro */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem;
+            margin: 0;
         }
-        h1 { 
-            margin-bottom: 0.5rem; 
-            font-size: 2rem;
-        }
-        p {
+        h1 {
+            font-size: 2.2rem;
             margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        /* Contenedor principal de las pestañas */
+        .tabs-container {
+            width: 100%;
+            max-width: 600px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(1, 55, 87, 0.1); /* Sombra azul tenue */
+            overflow: hidden;
+        }
+
+        /* Botones de las pestañas */
+        .tab-buttons {
+            display: flex;
+            background-color: #eaddd0; /* Un beige un poco más oscuro para los botones */
+        }
+        .tab-button {
+            flex: 1;
+            background-color: transparent;
+            border: none;
+            padding: 1.2rem 0.5rem;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #013757;
+            cursor: pointer;
+            transition: background-color 0.3s, border-bottom 0.3s;
+            border-bottom: 4px solid transparent;
+        }
+        .tab-button:hover {
+            background-color: #dccbc0;
+        }
+        
+        /* Estilo del botón de la pestaña activa (la que estás viendo) */
+        .tab-button.active {
+            background-color: white;
+            border-bottom: 4px solid #013757;
+        }
+
+        /* Contenido de cada pestaña */
+        .tab-content {
+            display: none; /* Ocultamos todo por defecto */
+            padding: 3rem 2rem;
+            text-align: center;
+            animation: fadeEffect 0.5s; /* Efecto de transición suave */
+        }
+        
+        /* Mostramos solo la que tiene la clase "active" */
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Animación para que no cambie de golpe */
+        @keyframes fadeEffect {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        /* Botón de descarga */
+        .download-btn {
+            display: inline-block;
+            background-color: #013757;
+            color: #FDF4EB;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
             font-size: 1.1rem;
+            margin-top: 1.5rem;
+            transition: transform 0.2s, background-color 0.2s;
         }
-        .link-container { 
-            display: flex; 
-            flex-direction: column; 
-            gap: 1.5rem; 
-            width: 100%; 
-            max-width: 500px; 
-        }
-        a.button { 
-            display: block; 
-            background-color: #013757; 
-            color: #FDF4EB; 
-            padding: 1.2rem; 
-            text-decoration: none; 
-            border-radius: 8px; 
-            font-weight: bold; 
-            font-size: 1.1rem;
-            transition: background-color 0.3s, transform 0.1s; 
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-        a.button:hover { 
-            background-color: #02507d; 
-            transform: translateY(-2px);
+        .download-btn:hover {
+            background-color: #02507d;
+            transform: translateY(-3px);
         }
     </style>
 </head>
 <body>
 
-    <h1>Material de Estudio</h1>
-    <p>Selecciona el libro que deseas abrir o descargar:</p>
+    <h1>Material de Estudio: Embriología</h1>
 
-    <div class="link-container">
-        <!--https://drive.google.com/file/d/1GKVHtUYzLWiX9NQ5JI_HnoI95QWKi1ky/view?usp=drive_link-->
-        <a href="ENLACE_AL_PDF_1" class="button" target="_blank">
-            Procesos Embrionarios y Malformaciones Congénitas
-        </a>
+    <div class="tabs-container">
+        <div class="tab-buttons">
+            <button class="tab-button active" onclick="abrirPestana(event, 'libro1')">Procesos Embrionarios</button>
+            <button class="tab-button" onclick="abrirPestana(event, 'libro2')">Carlson</button>
+            <button class="tab-button" onclick="abrirPestana(event, 'libro3')">Langman</button>
+        </div>
 
-        <!--https://drive.google.com/file/d/1htlv5nZXsggzLmW-gTln2_U4JWHY8Tu2/view?usp=drive_link-->
-        <a href="ENLACE_AL_PDF_2" class="button" target="_blank">
-            Carlson: Embriología Humana (6a Edición)
-        </a>
+        <div id="libro1" class="tab-content active">
+            <h2>Procesos Embrionarios y Malformaciones Congénitas</h2>
+            <p>Luis Cervantes Parra, Alfonso Londoño Orozco, et al.</p>
+            <a href="https://drive.google.com/file/d/1GKVHtUYzLWiX9NQ5JI_HnoI95QWKi1ky/view?usp=drive_link" target="_blank" class="download-btn">Abrir PDF</a>
+        </div>
 
-        <!--https://drive.google.com/file/d/1htlv5nZXsggzLmW-gTln2_U4JWHY8Tu2/view?usp=drive_link-->
-        <a href="ENLACE_AL_PDF_3" class="button" target="_blank">
-            Langman: Embriología Médica (14a Edición)
-        </a>
+        <div id="libro2" class="tab-content">
+            <h2>Embriología Humana y Biología del Desarrollo</h2>
+            <p>Bruce M. Carlson - 6a Edición</p>
+            <a href="https://drive.google.com/file/d/1htlv5nZXsggzLmW-gTln2_U4JWHY8Tu2/view?usp=drive_link" target="_blank" class="download-btn">Abrir PDF</a>
+        </div>
+
+        <div id="libro3" class="tab-content">
+            <h2>Embriología Médica</h2>
+            <p>T.W. Sadler (Langman) - 14a Edición</p>
+            <a href="https://drive.google.com/file/d/1-i_j4gl-Xg5MWISsac-_GKVjlP1YVPy1/view?usp=drive_link" target="_blank" class="download-btn">Abrir PDF</a>
+        </div>
     </div>
+
+    <script>
+        function abrirPestana(evt, idLibro) {
+            // 1. Ocultar todos los contenidos de las pestañas
+            let contenidos = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < contenidos.length; i++) {
+                contenidos[i].classList.remove("active");
+            }
+
+            // 2. Quitar el color blanco de fondo (clase active) a todos los botones
+            let botones = document.getElementsByClassName("tab-button");
+            for (let i = 0; i < botones.length; i++) {
+                botones[i].classList.remove("active");
+            }
+
+            // 3. Mostrar el contenido seleccionado y pintar de blanco el botón presionado
+            document.getElementById(idLibro).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
 
 </body>
 </html>
-
-```
